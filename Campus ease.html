@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus-Ease | جامعة الأزهر – فرع القاهرة</title>
+<meta name="description" content="Campus-Ease: accessible university services for students with disabilities at Al-Azhar University, Cairo Branch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Readex+Pro:wght@300;400;500;600&family=Reem+Kufi:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script>
+/* Apply saved theme/language before first paint to avoid a flash */
+(function(){try{
+  var s=JSON.parse(localStorage.getItem('ce-prefs')||'{}');
+  var r=document.documentElement;
+  var theme=s.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  var lang=s.lang||'ar';
+  r.setAttribute('data-theme',theme);
+  r.setAttribute('lang',lang);
+  r.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+  if(s.contrast)r.setAttribute('data-contrast','high');
+  if(s.motion)r.setAttribute('data-motion','reduce');
+  if(s.scale)r.style.setProperty('--scale',s.scale);
+}catch(e){}})();
+</script>
+<style>
+/* ---------- Tokens ---------- */
+
+.header-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.header-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.header-item img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.header-item span {
+  font-size: 1rem;
+}
+
+.nav {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .header-logos {
+    gap: 12px;
+  }
+
+  .header-item span {
+    font-size: 0.75rem;
+  }
+
+  .header-item img {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+:root{
+  --scale:1;
+  --bg:#D9E3EF;          /* pale blue-grey, never white */
+  --panel:#E7EEF7;
+  --panel-2:#CBD9EA;
+  --ink:#0C2040;
+  --muted:#42587A;
+  --line:rgba(12,32,64,.22);
+  --brand:#16386A;
+  --brand-2:#2F5D95;
+  --btn:#16386A;
+  --on-btn:#F2F6FB;
+  --accent:#7A561A;
+  --accent-fill:#C99A45;
+  --pattern:rgba(22,56,106,.10);
+  --shadow:0 18px 40px -22px rgba(12,32,64,.45);
+  --display:'Reem Kufi','Marcellus',serif;
+}
+html[data-theme="dark"]{
+  --bg:#081426;
+  --panel:#0E2039;
+  --panel-2:#143056;
+  --ink:#E7EEF8;
+  --muted:#A3B6D2;
+  --line:rgba(176,201,238,.24);
+  --brand:#8FB3E6;
+  --brand-2:#6B97D4;
+  --btn:#3A6AAE;
+  --on-btn:#FFFFFF;
+  --accent:#E3B866;
+  --accent-fill:#D9A94F;
+  --pattern:rgba(143,179,230,.09);
+  --shadow:0 18px 40px -22px rgba(0,0,0,.8);
+}
+html[data-contrast="high"]{
+  --ink:#000814; --muted:#0C2040; --line:rgba(0,8,20,.7); --brand:#0A2447; --btn:#0A2447; --pattern:rgba(0,0,0,0);
+}
+html[data-contrast="high"][data-theme="dark"]{
+  --ink:#FFFFFF; --muted:#E7EEF8; --line:rgba(255,255,255,.7); --brand:#B7D1F5; --btn:#2F5D95; --pattern:rgba(0,0,0,0);
+}
+html[lang="en"]{--display:'Marcellus','Reem Kufi',serif}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:calc(100% * var(--scale));scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Readex Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  line-height:1.75;font-weight:400;transition:background-color .3s,color .3s;
+  -webkit-font-smoothing:antialiased;
+}
+/* Repeating eight-point star (rub el hizb) across the whole page */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-color:var(--pattern);
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><g fill='none' stroke='black' stroke-width='1.4'><rect x='20' y='20' width='56' height='56'/><rect x='20' y='20' width='56' height='56' transform='rotate(45 48 48)'/><circle cx='48' cy='48' r='9'/></g></svg>") 0 0/96px 96px;
+          mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><g fill='none' stroke='black' stroke-width='1.4'><rect x='20' y='20' width='56' height='56'/><rect x='20' y='20' width='56' height='56' transform='rotate(45 48 48)'/><circle cx='48' cy='48' r='9'/></g></svg>") 0 0/96px 96px;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent-fill);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.25;margin:0;color:var(--brand)}
+html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-weight:400;letter-spacing:.01em}
+h1{font-size:clamp(2.2rem,5.2vw,4rem)}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+h3{font-size:1.3rem}
+p{margin:0}
+.wrap{width:min(1180px,100% - 2rem);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:1rem;top:-4rem;background:var(--btn);color:var(--on-btn);padding:.6rem 1rem;border-radius:8px;z-index:100}
+.skip:focus{top:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:1rem;min-height:4.4rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-inline-end:auto}
+.brand svg{width:2.4rem;height:2.4rem;flex:none;color:var(--brand)}
+.brand b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:1.35rem;letter-spacing:.04em;color:var(--brand);line-height:1.1}
+.brand small{display:block;font-size:.72rem;color:var(--muted);line-height:1.3}
+.nav{display:flex;gap:.2rem}
+.nav a{text-decoration:none;padding:.45rem .8rem;border-radius:999px;font-size:.92rem;color:var(--ink)}
+.nav a:hover{background:var(--panel-2)}
+.tools{display:flex;gap:.4rem;position:relative}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  min-width:2.5rem;height:2.5rem;padding:0 .7rem;border-radius:999px;cursor:pointer;
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);font:inherit;font-size:.88rem;
+}
+.icon-btn:hover{background:var(--panel-2)}
+.icon-btn svg{width:1.15rem;height:1.15rem}
+.moon{display:none}
+html[data-theme="dark"] .sun{display:none}
+html[data-theme="dark"] .moon{display:block}
+.menu-btn{display:none}
+.a11y-pop{
+  position:absolute;inset-inline-end:0;top:3.2rem;width:min(18rem,calc(100vw - 2rem));
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem;box-shadow:var(--shadow);
+  display:none;
+}
+.a11y-pop.open{display:block}
+.a11y-pop h2{font-size:1.05rem;margin-bottom:.7rem}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.5rem 0;border-top:1px solid var(--line);font-size:.92rem}
+.row:first-of-type{border-top:0}
+.seg{display:flex;gap:.3rem}
+.seg button,.switch{
+  font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:2.4rem;height:2.2rem;padding:0 .6rem;
+}
+.switch[aria-pressed="true"]{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;cursor:pointer;
+  background:var(--btn);color:var(--on-btn);border:1px solid var(--btn);
+  padding:.8rem 1.4rem;border-radius:999px;font:inherit;font-weight:500;
+  transition:transform .15s,background-color .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--brand);border-color:var(--brand)}
+.btn.ghost:hover{background:var(--panel-2)}
+
+/* ---------- Hero ---------- */
+.hero{padding:clamp(2.5rem,6vw,5.5rem) 0 clamp(3rem,6vw,5rem)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.hero h1{margin-bottom:1.2rem}
+.hero p.lead{font-size:1.12rem;color:var(--muted);max-width:34rem;margin-bottom:2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.place{margin-top:2.2rem;display:flex;align-items:center;gap:.7rem;color:var(--accent);font-weight:500;font-size:.98rem}
+.place::before{content:"";width:2.4rem;height:2px;background:var(--accent-fill)}
+.arch{justify-self:center;width:min(100%,25rem)}
+.arch svg{display:block;width:100%;height:auto;overflow:visible}
+.arch .stroke{fill:none;stroke:var(--brand);stroke-width:2}
+.arch .fillp{fill:var(--panel)}
+.arch .sil{fill:var(--brand)}
+.arch .gold{fill:var(--accent-fill)}
+.arch .trace{fill:none;stroke:var(--brand-2);stroke-width:2;stroke-dasharray:260;stroke-dashoffset:0;animation:draw 2.4s ease-out 1}
+.arch .node{fill:var(--bg);stroke:var(--brand-2);stroke-width:2}
+@keyframes draw{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+.band{background:var(--panel);border-block:1px solid var(--line)}
+.head{max-width:40rem;margin-bottom:2.4rem}
+.head p{color:var(--muted);margin-top:.8rem}
+
+/* Support tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.tab{
+  font:inherit;cursor:pointer;padding:.65rem 1.2rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font-weight:500;
+}
+.tab[aria-selected="true"]{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+.panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem;align-items:start}
+.panel[hidden]{display:none}
+.panel.show{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel p{color:var(--muted);margin-top:.8rem}
+.ticks{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--accent-fill);padding-inline-start:1.5rem;display:grid;gap:1rem}
+.ticks li{position:relative}
+.ticks li strong{display:block;font-weight:500;color:var(--brand)}
+.ticks li span{color:var(--muted);font-size:.95rem}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem;list-style:none;margin:0;padding:0}
+.services li{display:grid;grid-template-columns:2.6rem 1fr;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--line)}
+.services svg{width:2.4rem;height:2.4rem;color:var(--accent)}
+.services h3{margin-bottom:.35rem}
+.services p{color:var(--muted);font-size:.97rem}
+
+/* Steps (a real sequence) */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:4.2rem}
+.steps li::before{
+  content:counter(s);position:absolute;top:0;inset-inline-start:0;
+  width:3.2rem;height:3.2rem;display:grid;place-items:center;
+  font-family:var(--display);font-size:1.4rem;color:var(--on-btn);background:var(--btn);
+  clip-path:polygon(50% 0,62% 18%,82% 18%,82% 38%,100% 50%,82% 62%,82% 82%,62% 82%,50% 100%,38% 82%,18% 82%,18% 62%,0 50%,18% 38%,18% 18%,38% 18%);
+}
+.steps li::after{
+  content:"";position:absolute;top:1.6rem;inset-inline-start:4rem;inset-inline-end:-1rem;height:1px;background:var(--line);
+}
+.steps li:last-child::after{display:none}
+.steps h3{margin-bottom:.4rem}
+.steps p{color:var(--muted);font-size:.97rem}
+
+/* About */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.logo-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:var(--shadow)}
+.logo-box img{display:block;width:100%;height:auto;border-radius:10px;mix-blend-mode:multiply}
+html[data-theme="dark"] .logo-box img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.about p+p{margin-top:1rem}
+.about p{color:var(--muted)}
+.about h2{margin-bottom:1.2rem}
+
+/* Team */
+.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.teams h3{padding-bottom:.6rem;border-bottom:2px solid var(--accent-fill);margin-bottom:.8rem}
+.teams ul{list-style:none;margin:0;padding:0}
+.teams li{padding:.45rem 0;border-bottom:1px solid var(--line);font-size:.95rem;unicode-bidi:plaintext;text-align:start}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,5vw,4rem);align-items:start}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-weight:500;font-size:.95rem}
+input,select,textarea{
+  font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;width:100%;
+}
+textarea{min-height:8rem;resize:vertical}
+.status{min-height:1.5rem;color:var(--accent);font-weight:500}
+
+/* Footer */
+footer{padding:2.2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+
+/* ---------- Logos ---------- */
+.seal{width:2.7rem;height:2.7rem;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--line);flex:none}
+.word{text-decoration:none;display:block}
+.affil{padding:1.6rem 0}
+.affil{background:var(--panel);border-block:1px solid var(--line)}
+.affil ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:1.5rem 3.5rem;align-items:center;justify-content:center}
+.affil li{display:flex;align-items:center;gap:1rem;max-width:22rem}
+.affil .seal{width:5rem;height:5rem}
+.affil .proj{height:4.6rem;width:auto;border-radius:8px;mix-blend-mode:multiply}
+html[data-theme="dark"] .affil .proj{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.affil span{font-weight:500;color:var(--brand);line-height:1.5}
+
+/* ---------- Welcome dialog + toast ---------- */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(6,16,32,.8);display:grid;place-items:center;padding:1rem}
+.modal[hidden]{display:none}
+.modal .box{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:1.6rem;width:min(34rem,100%);max-height:92vh;overflow:auto;box-shadow:var(--shadow)}
+.modal h2{margin-bottom:.6rem}
+.modal p{color:var(--muted);margin-bottom:1rem}
+.choices{display:grid;gap:.6rem;margin-top:1rem}
+.choices button{font:inherit;text-align:start;cursor:pointer;padding:.95rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500}
+.choices button:hover{background:var(--panel-2)}
+.toast{position:fixed;inset-inline:0;bottom:1.2rem;margin-inline:auto;width:fit-content;max-width:calc(100% - 2rem);background:var(--btn);color:var(--on-btn);padding:.8rem 1.2rem;border-radius:12px;box-shadow:var(--shadow);z-index:300;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+/* ---------- Working tools ---------- */
+.toolbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(1rem,3vw,2rem)}
+.toolbox[hidden]{display:none}
+.toolbox h3{margin-bottom:.4rem}
+.toolbox>p{color:var(--muted);margin-bottom:1.2rem}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}
+.ctl label{display:flex;align-items:center;gap:.5rem;font-weight:400}
+.ctl input[type=range]{width:9rem;padding:0}
+.ctl input[type=checkbox]{width:1.2rem;height:1.2rem}
+.ctl select{width:auto}
+.note{color:var(--muted);font-size:.9rem;margin-top:.8rem}
+.caps{margin-top:1rem;min-height:11rem;max-height:22rem;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1rem;font-size:var(--cap,1.8rem);line-height:1.6}
+.caps p{margin:0 0 .5rem}
+.caps .dim{color:var(--muted)}
+.route{margin:1rem 0 0;padding-inline-start:1.4rem;display:grid;gap:.6rem}
+.route li::marker{color:var(--accent);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.reqs{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.7rem}
+.reqs li{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;display:flex;gap:1rem;justify-content:space-between;align-items:center;background:var(--bg)}
+.reqs b{display:block;color:var(--brand);font-weight:500}
+.reqs small{color:var(--muted)}
+.mini{font:inherit;font-size:.82rem;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:.2rem .8rem}
+.mini[aria-pressed="true"]{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+.lblrow{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.35rem}
+.lblrow label{display:block}
+.btn.small{padding:.55rem 1rem;font-size:.9rem}
+.a11y-pop{max-height:75vh;overflow:auto}
+.a11y-pop .note{margin:.4rem 0 .2rem}
+
+/* ---------- Accessibility modes ---------- */
+html[data-font="on"] body,
+html[data-font="on"] :is(h1,h2,h3,input,select,textarea,button){font-family:'Atkinson Hyperlegible','Readex Pro',sans-serif}
+html[data-font="on"] :is(h1,h2,h3){font-weight:700}
+html[data-spacing="on"] body{line-height:2.05;word-spacing:.14em}
+html[data-spacing="on"][lang="en"] body{letter-spacing:.04em}
+html[data-links="on"] a:not(.btn){text-decoration:underline;text-underline-offset:4px}
+html[data-large="on"] :is(.btn,.tab,.icon-btn,.nav a,.mini,.switch,.seg button,.choices button){min-height:3.4rem}
+html[data-large="on"] :is(.tools,.tabs,.cta,.ctl){gap:.8rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .hero .wrap,.panel,.about,.contact{grid-template-columns:1fr}
+  .arch{order:-1;width:min(70%,18rem)}
+  .services,.teams{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .steps li::after{display:none}
+  .menu-btn{display:inline-flex}
+  .nav{
+    display:none;position:absolute;inset-inline:0;top:100%;flex-direction:column;
+    background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem 1rem 1rem;
+  }
+  .nav.open{display:flex}
+  .site-header .wrap{position:relative}
+}
+@media (max-width:480px){
+  .brand small{display:none}
+  .icon-btn .lbl{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+html[data-motion="reduce"]{scroll-behavior:auto}
+html[data-motion="reduce"] *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+   
+<div class="header-logos">
+
+  <div class="header-item">
+    <span>جامعة الأزهر</span>
+    <img src="https://www.azu.edu.eg/Images/azlogo.png" alt="جامعة الأزهر">
+  </div>
+
+  <div class="header-item">
+    <span>   كلية حاسبات وذكاء اصطناعي</span>
+    <img src="logo_1_round.png" alt="الكلية">
+  </div>
+
+  <div class="header-item">
+    <span>Campus-Ease</span>
+    <img src="logo_2_round.png" alt="Campus Ease">
+  </div>
+
+</div>
+
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#support" data-i18n="nav_support">Support</a>
+      <a href="#tools" data-i18n="nav_tools">Tools</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#team" data-i18n="nav_team">Team</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+
+    <div class="tools">
+      <button class="icon-btn" id="langBtn" type="button" aria-label="Switch language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        <span class="lbl" id="langLbl">English</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" data-i18n-aria="theme" aria-label="Toggle light and dark mode">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+      </button>
+      <button class="icon-btn" id="a11yBtn" type="button" aria-expanded="false" aria-controls="a11yPop" data-i18n-aria="a11y" aria-label="Accessibility options">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5M12 15l-3 6M12 15l3 6"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-i18n-aria="menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="a11y-pop" id="a11yPop" role="dialog" aria-labelledby="a11yTitle">
+        <h2 id="a11yTitle" data-i18n="a11y_title">Accessibility</h2>
+        <div class="row"><span data-i18n="a11y_text">Text size</span>
+          <span class="seg"><button type="button" id="smaller" aria-label="Smaller text">A−</button><button type="button" id="larger" aria-label="Larger text">A+</button></span></div>
+        <div class="row"><span data-i18n="a11y_contrast">High contrast</span><button class="switch" type="button" id="contrastBtn" data-pref="contrast" aria-pressed="false"><span data-i18n="off">Off</span></button></div>
+        <div class="row"><span data-i18n="a11y_motion">Reduce motion</span><button class="switch" type="button" id="motionBtn" data-pref="motion" aria-pressed="false"><span data-i18n="off">Off</span></button></div>
+        <div class="row"><span data-i18n="a11y_voice">Voice guide</span><button class="switch" type="button" data-pref="voice" aria-pressed="false"><span data-i18n="off">Off</span></button></div>
+        <div class="row"><span data-i18n="a11y_cmd">Voice commands</span><button class="switch" type="button" data-pref="cmd" aria-pressed="false"><span data-i18n="off">Off</span></button></div>
+        <p class="note" data-i18n="cmd_hint">Try: services, dark mode, read the page, stop.</p>
+        <div class="row"><span data-i18n="a11y_font">Readable font</span><button class="switch" type="button" data-pref="font" aria-pressed="false"><span data-i18n="off">Off</span></button></div>
+        <div class="row"><span data-i18n="a11y_space">Extra spacing</span><button class="switch" type="button" data-pref="spacing" aria-pressed="false"><span data-i18n="off">Off</span></button></div>
+        <div class="row"><span data-i18n="a11y_links">Underline links</span><button class="switch" type="button" data-pref="links" aria-pressed="false"><span data-i18n="off">Off</span></button></div>
+        <div class="row"><span data-i18n="a11y_large">Large buttons</span><button class="switch" type="button" data-pref="large" aria-pressed="false"><span data-i18n="off">Off</span></button></div>
+        <div class="row"><span data-i18n="a11y_alerts">Vibrate on alerts</span><button class="switch" type="button" data-pref="alerts" aria-pressed="false"><span data-i18n="off">Off</span></button></div>
+        <div class="row"><button class="btn small" type="button" id="stopSpeak" data-i18n="a11y_stop">Stop speaking</button><button class="btn ghost small" type="button" id="openProfile" data-i18n="a11y_profile">Choose a profile</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 data-i18n="h1">University services that work for every student.</h1>
+      <p class="lead" data-i18n="lead">Registration, exams, the library and campus navigation in one accessible place for students with visual, hearing, mobility and other disabilities.</p>
+      <div class="cta">
+        <a class="btn" href="#support" data-i18n="cta1">Find support for you</a>
+        <a class="btn ghost" href="#services" data-i18n="cta2">See the services</a>
+      </div>
+      <p class="place" data-i18n="place">Al-Azhar University, Cairo Branch</p>
+    </div>
+
+    <div class="arch" aria-hidden="true">
+      <svg viewBox="0 0 420 520">
+        <defs>
+          <path id="ar" d="M40 510V240C40 140 165 100 200 14C235 100 360 140 360 240V510"/>
+        </defs>
+        <use href="#ar" class="stroke"/>
+        <use href="#ar" class="stroke" transform="translate(20 51) scale(.9)"/>
+        <path class="fillp" d="M72 510V248C72 168 172 132 200 66C228 132 328 168 328 248V510Z"/>
+        <use href="#ar" class="stroke" transform="translate(40 102) scale(.8)"/>
+        <!-- guiding star -->
+        <path class="gold" d="M200 150l8 24 24 8-24 8-8 24-8-24-24-8 24-8z"/>
+        <!-- mosque -->
+        <rect class="sil" x="104" y="336" width="16" height="174"/>
+        <path class="sil" d="M101 336l11-34 11 34z"/><circle class="sil" cx="112" cy="296" r="4"/>
+        <rect class="sil" x="100" y="372" width="24" height="6"/>
+        <rect class="sil" x="280" y="336" width="16" height="174"/>
+        <path class="sil" d="M277 336l11-34 11 34z"/><circle class="sil" cx="288" cy="296" r="4"/>
+        <rect class="sil" x="276" y="372" width="24" height="6"/>
+        <path class="sil" d="M144 510V440C144 392 172 366 200 366C228 366 256 392 256 440V510Z"/>
+        <rect class="sil" x="199" y="334" width="2" height="34"/><circle class="sil" cx="200" cy="332" r="4"/>
+        <path d="M168 510v-34a10 10 0 0 1 20 0v34M190 510v-40a10 10 0 0 1 20 0v40M212 510v-34a10 10 0 0 1 20 0v34" fill="var(--panel)"/>
+        <!-- circuit traces: the "easy / digital" side of the project -->
+        <g>
+          <path class="trace" d="M362 150H388L404 134H414"/><circle class="node" cx="418" cy="134" r="5"/>
+          <path class="trace" d="M362 190H392L408 174H416"/><circle class="node" cx="420" cy="174" r="5"/>
+          <path class="trace" d="M362 230H396L410 244H416"/><circle class="node" cx="420" cy="244" r="5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AFFILIATION (3 logos) ================= -->
+
+
+<!-- ================= SUPPORT ================= -->
+<section class="band" id="support">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="sup_h">Choose the support you need</h2>
+      <p data-i18n="sup_p">Every student faces different barriers. Pick a category to see how Campus-Ease removes them.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs" data-i18n-aria="sup_aria" aria-label="Types of support"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+
+<!-- ================= WORKING TOOLS ================= -->
+<section id="tools">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="tl_h">Tools you can use right now</h2>
+      <p data-i18n="tl_p">These work in your browser. Voice features need Chrome or Edge, a microphone and an internet connection.</p>
+    </div>
+    <div class="tabs" role="tablist" id="toolTabs" data-i18n-aria="tl_aria" aria-label="Tools"></div>
+
+    <!-- 0: Read aloud -->
+    <div class="toolbox" id="tool0" role="tabpanel" aria-labelledby="ttab0">
+      <h3 data-i18n="rd_h">Listen to any text</h3>
+      <p data-i18n="rd_p">Paste text or open a .txt file, then press Play.</p>
+      <label for="rdText" data-i18n="rd_label">Text to read</label>
+      <textarea id="rdText"></textarea>
+      <div class="ctl">
+        <button class="btn small" type="button" id="rdPlay" data-i18n="rd_play">Play</button>
+        <button class="btn ghost small" type="button" id="rdPause" data-i18n="rd_pause">Pause</button>
+        <button class="btn ghost small" type="button" id="rdStop" data-i18n="rd_stop">Stop</button>
+        <button class="btn ghost small" type="button" id="rdPage" data-i18n="rd_page">Read this page</button>
+        <label><span data-i18n="rd_speed">Speed</span><input type="range" id="rdRate" min="0.6" max="1.6" step="0.1" value="1"></label>
+      </div>
+      <div class="ctl">
+        <label for="rdFile" data-i18n="rd_file">Open a .txt file</label>
+        <input type="file" id="rdFile" accept=".txt,text/plain">
+      </div>
+      <p class="note" id="rdMsg" role="status" aria-live="polite"></p>
+    </div>
+
+    <!-- 1: Live captions -->
+    <div class="toolbox" id="tool1" role="tabpanel" aria-labelledby="ttab1" hidden>
+      <h3 data-i18n="cp_h">Live captions</h3>
+      <p data-i18n="cp_p">Put your device near the speaker. What they say appears as large text.</p>
+      <div class="ctl">
+        <label><span data-i18n="cp_lang">Spoken language</span>
+          <select id="cpLang"><option value="ar-EG">العربية</option><option value="en-US">English</option></select></label>
+        <button class="btn small" type="button" id="cpToggle" data-i18n="cp_start">Start captions</button>
+        <label><span data-i18n="cp_size">Text size</span><input type="range" id="cpSize" min="1.2" max="3.6" step="0.2" value="1.8"></label>
+        <button class="btn ghost small" type="button" id="cpSave" data-i18n="cp_save">Save transcript</button>
+        <button class="btn ghost small" type="button" id="cpClear" data-i18n="cp_clear">Clear</button>
+      </div>
+      <div class="caps" id="caps" aria-live="off" tabindex="0"></div>
+      <p class="note" id="cpMsg" role="status" aria-live="polite"></p>
+    </div>
+
+    <!-- 2: Step-free routes -->
+    <div class="toolbox" id="tool2" role="tabpanel" aria-labelledby="ttab2" hidden>
+      <h3 data-i18n="rt_h">Find a step-free route</h3>
+      <p data-i18n="rt_p">Choose where you are and where you are going.</p>
+      <div class="grid2">
+        <label><span data-i18n="rt_from">From</span><select id="rtFrom"></select></label>
+        <label><span data-i18n="rt_to">To</span><select id="rtTo"></select></label>
+      </div>
+      <div class="ctl">
+        <label><input type="checkbox" id="rtSf" checked><span data-i18n="rt_sf">Step-free routes only</span></label>
+        <button class="btn small" type="button" id="rtGo" data-i18n="rt_go">Show route</button>
+        <button class="btn ghost small" type="button" id="rtListen" data-i18n="rt_listen">Listen to directions</button>
+      </div>
+      <p id="rtTot" style="margin-top:1rem;font-weight:500" role="status" aria-live="polite"></p>
+      <ol class="route" id="rtOut"></ol>
+      <p class="note" data-i18n="rt_sample">Sample map. Replace the places in the CAMPUS list in the code.</p>
+    </div>
+
+    <!-- 3: Service requests -->
+    <div class="toolbox" id="tool3" role="tabpanel" aria-labelledby="ttab3" hidden>
+      <h3 data-i18n="rq_h">Request a service</h3>
+      <p data-i18n="rq_p">Send a request once and see it listed below.</p>
+      <form id="rq" novalidate>
+        <label><span data-i18n="rq_type">Request type</span><select id="rqType"></select></label>
+        <div>
+          <div class="lblrow"><label for="rqDet" data-i18n="rq_det">Details</label>
+            <button type="button" class="mini dict" data-target="#rqDet" aria-pressed="false" data-i18n="dict">Dictate</button></div>
+          <textarea id="rqDet"></textarea>
+        </div>
+        <label><span data-i18n="rq_date">Date needed</span><input type="date" id="rqDate"></label>
+        <div><button class="btn" type="submit" data-i18n="rq_send">Send request</button></div>
+        <p class="status" id="rqMsg" role="status" aria-live="polite"></p>
+      </form>
+      <h3 data-i18n="rq_list" style="margin-top:1.4rem">My requests</h3>
+      <ul class="reqs" id="rqList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="srv_h">Every university service, made easy</h2>
+      <p data-i18n="srv_p">Each service is built to work with screen readers, captions, large text and step-free routes from the start.</p>
+    </div>
+    <ul class="services" id="serviceList"></ul>
+  </div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="how_h">How it works</h2></div>
+    <ol class="steps">
+      <li><h3 data-i18n="s1h">Tell us what you need</h3><p data-i18n="s1p">Create your profile and choose the support that fits you. You can change it at any time.</p></li>
+      <li><h3 data-i18n="s2h">The portal adapts</h3><p data-i18n="s2p">Text, sound, captions and routes switch to the format that works for you across every service.</p></li>
+      <li><h3 data-i18n="s3h">Request and follow up</h3><p data-i18n="s3p">Send a request once. It reaches the right office, and you can see its status until it is done.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap about">
+    <div class="logo-box"><img src="logo_2_round.png" alt="Campus-Ease logo: a mosque inside the letter C, with circuit lines" width="1280" height="853"></div>
+    <div>
+      <h2 data-i18n="ab_h">Why Campus-Ease</h2>
+      <p data-i18n="ab_p1">Education is a right for everyone, including people with disabilities. A university should give every student equal access to its resources, facilities and services.</p>
+      <p data-i18n="ab_p2">In practice, students may face barriers in moving between buildings, reading inaccessible information, communicating, or using services on their own. These barriers differ from one disability to another.</p>
+      <p data-i18n="ab_p3">The Accessible University Service project looks at all students with disabilities, not one group. Its goal is to make services simpler, support independence and ensure equal participation in university life.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="band" id="team">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="tm_h">The team</h2><p data-i18n="tm_p">Students of the Faculty, working across three departments.</p></div>
+    <div class="teams">
+      <div><h3 data-i18n="dep_ai">Artificial Intelligence</h3><ul>
+        <li>Aisha Mostafa Rashad El-Toukhy</li><li>Marwa Khaled El-Sayed Osman</li><li>Marwa Walaa Nagah El-Meligy</li><li>Mariam Ahmed El-Sayed Abdel Latif</li><li>Shahd Mohamed El-Sayed Mohamed</li><li>Hagar Mahmoud Saber</li><li>Mariam Mahmoud Ali AbouKamar</li><li>Noura Mohamed Abdelhamid Ali</li><li>Yomna Mostafa Abdelazim</li></ul></div>
+      <div><h3 data-i18n="dep_ds">Data Science</h3><ul>
+        <li>Asmaa Hamada Awad Abdo Abu Warda</li><li>Fatma Elzahraa Ismail Mahmoud Ahmed</li><li>Noha Ashraf Ahmed El-Saadany</li><li>Nourhan Hassan Ibrahim</li><li>Raoum Nader Mohamed El-Gharbawy</li><li>Shahd Medhat Hosny</li></ul></div>
+      <div><h3 data-i18n="dep_cs">Computer Science</h3><ul>
+        <li>Abrar Mohamed Ibrahim Owais</li><li>Amal Essam Hassan Hassan</li><li>Aya Mahmoud El-Kady Mahmoud</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 data-i18n="ct_h">Tell us what would help</h2>
+      <p style="color:var(--muted);margin-top:.8rem" data-i18n="ct_p">Send a question or a suggestion. We read every message.</p>
+    </div>
+    <!-- NOTE: connect this form to your backend or an email service (e.g. Formspree) to receive messages. -->
+    <form id="form" novalidate>
+      <label><span data-i18n="f_name">Name</span><input name="name" autocomplete="name" required></label>
+      <label><span data-i18n="f_mail">University email</span><input name="email" type="email" autocomplete="email" required></label>
+      <label><span data-i18n="f_type">Type of support</span>
+        <select name="type">
+          <option data-i18n="t_vis">Vision</option><option data-i18n="t_hear">Hearing</option><option data-i18n="t_mob">Mobility</option><option data-i18n="t_oth">Other needs</option>
+        </select></label>
+      <div>
+        <div class="lblrow"><label for="msg" data-i18n="f_msg">Message</label>
+          <button type="button" class="mini dict" data-target="#msg" aria-pressed="false" data-i18n="dict">Dictate</button></div>
+        <textarea id="msg" name="msg" required></textarea>
+      </div>
+      <div><button class="btn" type="submit" data-i18n="f_send">Send message</button></div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Campus-Ease</strong> · <span data-i18n="tag">Your university services, made easy.</span></span>
+    
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wlH" hidden>
+  <div class="box">
+    <h2 id="wlH" tabindex="-1" data-i18n="wl_h">How would you like to use this site?</h2>
+    <p data-i18n="wl_p">Choose one and the site sets itself up for you.</p>
+    <button class="btn ghost small" type="button" id="wlListen" data-i18n="wl_listen">Listen to this message</button>
+    <div class="choices">
+      <button type="button" data-pf="1" data-i18n="wl1">1. I am blind or have low vision</button>
+      <button type="button" data-pf="2" data-i18n="wl2">2. I am deaf or hard of hearing</button>
+      <button type="button" data-pf="3" data-i18n="wl3">3. I have a mobility disability</button>
+      <button type="button" data-pf="4" data-i18n="wl4">4. I have another need</button>
+      <button type="button" data-pf="0" data-i18n="wl5">5. Skip</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+/* ---------- Content (Arabic / English) ---------- */
+var I={
+en:{
+ skip:"Skip to content",uni:"Al-Azhar University · Cairo",
+ nav_support:"Support",nav_services:"Services",nav_how:"How it works",nav_about:"About",nav_team:"Team",nav_contact:"Contact",
+ theme:"Switch between light and dark mode",a11y:"Accessibility options",menu:"Menu",
+ a11y_title:"Accessibility",a11y_text:"Text size",a11y_contrast:"High contrast",a11y_motion:"Reduce motion",on:"On",off:"Off",
+ h1:"University services that work for every student.",
+ lead:"Registration, exams, the library and campus navigation in one accessible place for students with visual, hearing, mobility and other disabilities.",
+ cta1:"Find support for you",cta2:"See the services",place:"Al-Azhar University, Cairo Branch",
+ sup_h:"Choose the support you need",sup_p:"Every student faces different barriers. Pick a category to see how Campus-Ease removes them.",sup_aria:"Types of support",
+ srv_h:"Every university service, made easy",srv_p:"Each service is built to work with screen readers, captions, large text and step-free routes from the start.",
+ how_h:"How it works",
+ s1h:"Tell us what you need",s1p:"Create your profile and choose the support that fits you. You can change it at any time.",
+ s2h:"The portal adapts",s2p:"Text, sound, captions and routes switch to the format that works for you across every service.",
+ s3h:"Request and follow up",s3p:"Send a request once. It reaches the right office, and you can see its status until it is done.",
+ ab_h:"Why Campus-Ease",
+ ab_p1:"Education is a right for everyone, including people with disabilities. A university should give every student equal access to its resources, facilities and services.",
+ ab_p2:"In practice, students may face barriers in moving between buildings, reading inaccessible information, communicating, or using services on their own. These barriers differ from one disability to another.",
+ ab_p3:"The Accessible University Service project looks at all students with disabilities, not one group. Its goal is to make services simpler, support independence and ensure equal participation in university life.",
+ tm_h:"The team",tm_p:"Students working across three departments.",dep_ai:"Artificial Intelligence",dep_ds:"Data Science",dep_cs:"Computer Science",
+ ct_h:"Tell us what would help",ct_p:"Send a question or a suggestion. We read every message.",
+ f_name:"Name",f_mail:"University email",f_type:"Type of support",f_msg:"Message",f_send:"Send message",
+ t_vis:"Vision",t_hear:"Hearing",t_mob:"Mobility",t_oth:"Other needs",
+ f_ok:"Message sent. Thank you.",f_err:"Fill in your name, a valid email and a message, then send again.",
+ tag:"Your university services, made easy.",foot:"Al-Azhar University, Cairo Branch · Accessible University Service project",
+ tabs:[
+  {k:"Vision",h:"Read and move without barriers",p:"For students who are blind or have low vision.",f:[
+   ["Screen-reader friendly","Every page, form and document works with common screen readers."],
+   ["Large text and high contrast","Switch the whole portal to the size and contrast you read best."],
+   ["Study material as text or audio","Receive lectures and books in accessible formats."],
+   ["Spoken campus routes","Get step-by-step directions between buildings."]]},
+  {k:"Hearing",h:"Communicate in the way that works",p:"For students who are deaf or hard of hearing.",f:[
+   ["Captions on lecture video","Recorded lectures and announcements come with captions."],
+   ["Request a sign-language interpreter","Book an interpreter for a lecture or an office visit."],
+   ["Text chat with offices","Ask questions and get answers in writing, with no phone call."],
+   ["Visual alerts","News and deadlines appear as on-screen and vibration alerts."]]},
+  {k:"Mobility",h:"Do more without the extra trip",p:"For students who use wheelchairs or find walking difficult.",f:[
+   ["Step-free route map","Find ramps, elevators and accessible entrances before you leave."],
+   ["Services without a visit","Register, submit forms and pay online instead of in line."],
+   ["Accessible seating","Reserve a place in a lecture or exam hall that you can reach."],
+   ["Help between buildings","Ask for assistance when you need to move across campus."]]},
+  {k:"Other needs",h:"Support for needs that are less visible",p:"For learning, speech, chronic-health and other disabilities.",f:[
+   ["Exam accommodations","Request extra time, a reader, a scribe or a quiet room."],
+   ["Flexible deadlines","Ask for a new date and keep a record of the answer."],
+   ["Quiet study spaces","See which rooms are calm and available now."],
+   ["Counselling appointments","Book a private session with the support office."]]}
+ ],
+ svc:[
+  ["Registration and schedules","Register for courses and see your timetable in a format that works with screen readers and large text."],
+  ["Exams and accommodations","Request extra time, a reader, a scribe or an accessible hall before exam day, and follow the decision."],
+  ["Library and study material","Get lectures and books as text, audio or captioned video."],
+  ["Campus navigation","Find step-free routes, elevators and accessible entrances between buildings."],
+  ["Support requests","Send a request to the right office once, and follow it until it is done."],
+  ["Announcements","Receive news and alerts as text, sound or vibration. You choose."]
+ ]
+},
+ar:{
+ skip:"تخطَّ إلى المحتوى",uni:"",
+ nav_support:"الدعم",nav_services:"الخدمات",nav_how:"كيف يعمل",nav_about:"عن المشروع",nav_team:"الفريق",nav_contact:"تواصل معنا",
+ theme:"التبديل بين الوضع النهاري والليلي",a11y:"خيارات إمكانية الوصول",menu:"القائمة",
+ a11y_title:"إمكانية الوصول",a11y_text:"حجم الخط",a11y_contrast:"تباين عالٍ",a11y_motion:"تقليل الحركة",on:"مفعّل",off:"متوقف",
+ h1:"خدمات جامعية تناسب كل طالب.",
+ lead:"التسجيل والامتحانات والمكتبة والتنقل داخل الحرم الجامعي في مكان واحد سهل الاستخدام، لطلاب الإعاقة البصرية والسمعية والحركية وغيرها.",
+ cta1:"اعرف الدعم المناسب لك",cta2:"استعرض الخدمات",place:"",
+ sup_h:"اختر الدعم الذي تحتاجه",sup_p:"لكل طالب عقبات مختلفة. اختر فئة لترى كيف يزيلها Campus-Ease.",sup_aria:"أنواع الدعم",
+ srv_h:"كل خدمات الجامعة بسهولة",srv_p:"كل خدمة مصممة من البداية لتعمل مع قارئات الشاشة والترجمة النصية والخط الكبير والمسارات الخالية من السلالم.",
+ how_h:"كيف يعمل",
+ s1h:"أخبرنا باحتياجك",s1p:"أنشئ ملفك واختر الدعم المناسب لك. يمكنك تغييره في أي وقت.",
+ s2h:"تتكيّف البوابة معك",s2p:"النص والصوت والترجمة والمسارات تتحول إلى الشكل الذي يناسبك في كل الخدمات.",
+ s3h:"اطلب وتابع",s3p:"أرسل طلبك مرة واحدة ليصل إلى المكتب المختص، وتابع حالته حتى يُنجز.",
+ ab_h:"لماذا Campus-Ease",
+ ab_p1:"التعليم حق للجميع، ومنهم ذوو الإعاقة. وعلى الجامعة أن تتيح لكل طالب فرصًا متساوية للوصول إلى مواردها ومرافقها وخدماتها.",
+ ab_p2:"وفي الواقع قد يواجه الطلاب صعوبات في التنقل بين المباني، وقراءة معلومات غير مهيأة، والتواصل، واستخدام الخدمات باستقلالية. وتختلف هذه الصعوبات من إعاقة إلى أخرى.",
+ ab_p3:"ينظر مشروع «الخدمة الجامعية الميسّرة» إلى جميع الطلاب ذوي الإعاقة لا إلى فئة واحدة. وهدفه تبسيط الخدمات ودعم الاستقلالية وضمان مشاركة متساوية في الحياة الجامعية.",
+ tm_h:"فريق العمل",tm_p:"طالبات من ثلاثة أقسام.",dep_ai:"الذكاء الاصطناعي",dep_ds:"علم البيانات",dep_cs:"علوم الحاسب",
+ ct_h:"أخبرنا بما قد يساعدك",ct_p:"أرسل سؤالًا أو اقتراحًا. نقرأ كل رسالة.",
+ f_name:"الاسم",f_mail:"البريد الجامعي",f_type:"نوع الدعم",f_msg:"الرسالة",f_send:"إرسال الرسالة",
+ t_vis:"البصر",t_hear:"السمع",t_mob:"الحركة",t_oth:"احتياجات أخرى",
+ f_ok:"تم إرسال رسالتك. شكرًا لك.",f_err:"اكتب اسمك وبريدًا صحيحًا ورسالة، ثم أعد الإرسال.",
+ tag:"خدمات جامعتك بكل سهولة.",foot:" · مشروع الخدمة الجامعية الميسّرة",
+ tabs:[
+  {k:"البصر",h:"اقرأ وتنقّل بلا عوائق",p:"للطلاب المكفوفين وضعاف البصر.",f:[
+   ["متوافق مع قارئات الشاشة","كل صفحة ونموذج ومستند يعمل مع قارئات الشاشة الشائعة."],
+   ["خط كبير وتباين عالٍ","غيّر البوابة كلها إلى الحجم والتباين الأنسب لقراءتك."],
+   ["المواد الدراسية نصًا أو صوتًا","استلم المحاضرات والكتب بصيغ ميسّرة."],
+   ["مسارات الحرم بالصوت","احصل على إرشادات خطوة بخطوة بين المباني."]]},
+  {k:"السمع",h:"تواصل بالطريقة التي تناسبك",p:"للطلاب الصم وضعاف السمع.",f:[
+   ["ترجمة نصية للمحاضرات","المحاضرات المسجلة والإعلانات تأتي مع ترجمة نصية."],
+   ["طلب مترجم إشارة","احجز مترجمًا لمحاضرة أو لزيارة مكتب."],
+   ["محادثة كتابية مع المكاتب","اسأل واحصل على الرد كتابةً دون مكالمة."],
+   ["تنبيهات مرئية","الأخبار والمواعيد تظهر على الشاشة وبالاهتزاز."]]},
+  {k:"الحركة",h:"أنجز أكثر دون مشوار إضافي",p:"للطلاب مستخدمي الكراسي المتحركة أو من يصعب عليهم المشي.",f:[
+   ["خريطة مسارات بلا سلالم","اعرف أماكن المنحدرات والمصاعد والمداخل الميسّرة قبل أن تخرج."],
+   ["خدمات دون زيارة","سجّل وقدّم الطلبات وادفع إلكترونيًا بدل الوقوف في الطابور."],
+   ["مقاعد ميسّرة","احجز مكانًا يسهل الوصول إليه في قاعة المحاضرات أو الامتحان."],
+   ["مساعدة بين المباني","اطلب المساعدة عندما تحتاج للتنقل داخل الحرم."]]},
+  {k:"احتياجات أخرى",h:"دعم للاحتياجات الأقل ظهورًا",p:"لصعوبات التعلم والنطق والأمراض المزمنة وغيرها.",f:[
+   ["تيسيرات الامتحان","اطلب وقتًا إضافيًا أو قارئًا أو كاتبًا أو قاعة هادئة."],
+   ["مواعيد تسليم مرنة","اطلب موعدًا جديدًا واحتفظ بسجل الرد."],
+   ["أماكن مذاكرة هادئة","اعرف القاعات الهادئة المتاحة الآن."],
+   ["مواعيد إرشاد نفسي","احجز جلسة خاصة مع مكتب الدعم."]]}
+ ],
+ svc:[
+  ["التسجيل والجداول","سجّل موادك واطّلع على جدولك بصيغة تعمل مع قارئات الشاشة والخط الكبير."],
+  ["الامتحانات والتيسيرات","اطلب وقتًا إضافيًا أو قارئًا أو كاتبًا أو قاعة ميسّرة قبل يوم الامتحان، وتابع القرار."],
+  ["المكتبة والمواد الدراسية","احصل على المحاضرات والكتب نصًا أو صوتًا أو فيديو مترجمًا."],
+  ["التنقل داخل الحرم","اعرف المسارات الخالية من السلالم والمصاعد والمداخل الميسّرة بين المباني."],
+  ["طلبات الدعم","أرسل طلبك مرة واحدة إلى المكتب المختص وتابعه حتى يُنجز."],
+  ["الإعلانات","استقبل الأخبار والتنبيهات نصًا أو صوتًا أو اهتزازًا. أنت تختار."]
+ ]
+}};
+
+var root=document.documentElement;
+var P={lang:root.lang==='en'?'en':'ar',theme:root.getAttribute('data-theme')||'light',contrast:root.hasAttribute('data-contrast'),motion:root.hasAttribute('data-motion'),scale:parseFloat(getComputedStyle(root).getPropertyValue('--scale'))||1};
+function save(){try{localStorage.setItem('ce-prefs',JSON.stringify(P))}catch(e){}}
+var star='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>';
+var activeTab=0;
+
+function $(s){return document.querySelector(s)}
+function renderTabs(){
+  var d=I[P.lang],tabs=$('#tabs'),panels=$('#panels');
+  tabs.innerHTML='';panels.innerHTML='';
+  d.tabs.forEach(function(t,i){
+    var b=document.createElement('button');
+    b.className='tab';b.type='button';b.id='tab'+i;b.setAttribute('role','tab');
+    b.setAttribute('aria-controls','panel'+i);b.setAttribute('aria-selected',i===activeTab);
+    b.tabIndex=i===activeTab?0:-1;b.textContent=t.k;
+    b.addEventListener('click',function(){activeTab=i;renderTabs();$('#tab'+i).focus()});
+    b.addEventListener('keydown',function(e){
+      var n=d.tabs.length,dir=root.dir==='rtl'?-1:1,j=null;
+      if(e.key==='ArrowRight')j=(i+dir+n)%n;
+      if(e.key==='ArrowLeft')j=(i-dir+n)%n;
+      if(e.key==='Home')j=0;if(e.key==='End')j=n-1;
+      if(j!==null){e.preventDefault();activeTab=j;renderTabs();$('#tab'+j).focus()}
+    });
+    tabs.appendChild(b);
+    var p=document.createElement('div');
+    p.className='panel'+(i===activeTab?' show':'');p.id='panel'+i;p.setAttribute('role','tabpanel');
+    p.setAttribute('aria-labelledby','tab'+i);if(i!==activeTab)p.hidden=true;
+    p.innerHTML='<div><h3>'+t.h+'</h3><p>'+t.p+'</p><p><a class="btn ghost small" href="#tools" data-tool="'+i+'">'+d.try_+'</a></p></div><ul class="ticks">'+
+      t.f.map(function(f){return '<li><strong>'+f[0]+'</strong><span>'+f[1]+'</span></li>'}).join('')+'</ul>';
+    panels.appendChild(p);
+  });
+}
+function renderServices(){
+  $('#serviceList').innerHTML=I[P.lang].svc.map(function(s){
+    return '<li>'+star+'<div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div></li>';
+  }).join('');
+}
+function applyLang(){
+  var d=I[P.lang];
+  root.lang=P.lang;root.dir=P.lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){var v=d[el.dataset.i18n];if(v!==undefined)el.textContent=v});
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){var v=d[el.dataset.i18nAria];if(v)el.setAttribute('aria-label',v)});
+  document.querySelectorAll('[data-i18n-alt]').forEach(function(el){var v=d[el.dataset.i18nAlt];if(v)el.setAttribute('alt',v)});
+  $('#langLbl').textContent=P.lang==='ar'?'English':'العربية';
+  $('#langBtn').setAttribute('aria-label',P.lang==='ar'?'Switch to English':'التبديل إلى العربية');
+  $('#smaller').setAttribute('aria-label',P.lang==='ar'?'تصغير الخط':'Smaller text');
+  $('#larger').setAttribute('aria-label',P.lang==='ar'?'تكبير الخط':'Larger text');
+  document.title=P.lang==='ar'?'Campus-Ease | جامعة الأزهر – فرع القاهرة':'Campus-Ease | Al-Azhar University, Cairo Branch';
+  renderTabs();renderServices();syncSwitches();
+}
+function syncSwitches(){
+  var d=I[P.lang];
+  document.querySelectorAll('.switch[data-pref]').forEach(function(b){
+    var on=!!P[b.dataset.pref];b.setAttribute('aria-pressed',on);b.firstElementChild.textContent=on?d.on:d.off;
+  });
+}
+$('#langBtn').addEventListener('click',function(){P.lang=P.lang==='ar'?'en':'ar';save();applyLang()});
+$('#themeBtn').addEventListener('click',function(){P.theme=P.theme==='dark'?'light':'dark';root.setAttribute('data-theme',P.theme);save()});
+$('#a11yBtn').addEventListener('click',function(){var o=$('#a11yPop').classList.toggle('open');this.setAttribute('aria-expanded',o)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('#a11yPop').classList.remove('open');$('#a11yBtn').setAttribute('aria-expanded','false')}});
+document.addEventListener('click',function(e){if(!e.target.closest('.tools')){$('#a11yPop').classList.remove('open')}});
+function setScale(v){P.scale=Math.min(1.4,Math.max(.85,Math.round(v*100)/100));root.style.setProperty('--scale',P.scale);save()}
+$('#smaller').addEventListener('click',function(){setScale(P.scale-.1)});
+$('#larger').addEventListener('click',function(){setScale(P.scale+.1)});
+$('#contrastBtn').addEventListener('click',function(){P.contrast=!P.contrast;P.contrast?root.setAttribute('data-contrast','high'):root.removeAttribute('data-contrast');save();syncSwitches()});
+$('#motionBtn').addEventListener('click',function(){P.motion=!P.motion;P.motion?root.setAttribute('data-motion','reduce'):root.removeAttribute('data-motion');save();syncSwitches()});
+$('#menuBtn').addEventListener('click',function(){var o=$('#nav').classList.toggle('open');this.setAttribute('aria-expanded',o)});
+$('#nav').addEventListener('click',function(e){if(e.target.tagName==='A'){this.classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}});
+$('#form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,ok=f.name.value.trim()&&/^\S+@\S+\.\S+$/.test(f.email.value)&&f.msg.value.trim();
+  $('#status').textContent=ok?I[P.lang].f_ok:I[P.lang].f_err;
+  if(ok)f.reset();
+});
+/* ===== Extra strings for tools, preferences and welcome dialog ===== */
+var X={
+en:{nav_tools:"Tools",alt_uni:"Al-Azhar University logo",alt_col:"Faculty logo",aff_uni:"Al-Azhar University",aff_col:"Faculty of Computers and Artificial Intelligence (Girls)",aff_prj:"Campus-Ease project",
+try_:"Try the tools",tl_h:"Tools you can use right now",tl_p:"These work in your browser. Voice features need Chrome or Edge, a microphone and an internet connection.",tl_aria:"Tools",
+tl_t:["Read aloud","Live captions","Step-free routes","Service requests"],
+rd_h:"Listen to any text",rd_p:"Paste text or open a .txt file, then press Play.",rd_label:"Text to read",rd_play:"Play",rd_pause:"Pause",rd_stop:"Stop",rd_page:"Read this page",rd_speed:"Speed",rd_file:"Open a .txt file",
+cp_h:"Live captions",cp_p:"Put your device near the speaker. What they say appears as large text.",cp_lang:"Spoken language",cp_start:"Start captions",cp_stop:"Stop captions",cp_size:"Text size",cp_save:"Save transcript",cp_clear:"Clear",
+rt_h:"Find a step-free route",rt_p:"Choose where you are and where you are going.",rt_from:"From",rt_to:"To",rt_sf:"Step-free routes only",rt_go:"Show route",rt_listen:"Listen to directions",
+rt_sample:"Sample campus map. The project team will add the real buildings and distances.",
+rq_h:"Request a service",rq_p:"Send a request once and see it listed below.",rq_type:"Request type",rq_det:"Details",rq_date:"Date needed",rq_send:"Send request",rq_list:"My requests",
+dict:"Dictate",a11y_voice:"Voice guide",a11y_cmd:"Voice commands",cmd_hint:"Try: services, tools, dark mode, read the page, stop.",a11y_font:"Readable font",a11y_space:"Extra spacing",a11y_links:"Underline links",a11y_large:"Large buttons",a11y_alerts:"Vibrate on alerts",a11y_stop:"Stop speaking",a11y_profile:"Choose a profile",
+wl_h:"How would you like to use this site?",wl_p:"Choose one and the site sets itself up for you.",wl_listen:"Listen to this message",
+wl1:"1. I am blind or have low vision",wl2:"2. I am deaf or hard of hearing",wl3:"3. I have a mobility disability",wl4:"4. I have another need",wl5:"5. Skip",
+rq_types:["Sign-language interpreter","Exam accommodation","Study material in an accessible format","Assistance between buildings","Counselling appointment"],
+m:{nospeech:"This browser does not support this voice feature. Try Chrome or Edge.",mic:"Microphone is blocked. Allow it in the browser settings.",listening:"Listening…",noroute:"No step-free route between these places.",same:"Choose two different places.",sent:"Request saved on this device.",empty:"Write the details of your request first.",none:"No requests yet.",recv:"Received",del:"Delete",saved:"Preferences saved.",noresp:"Nothing to read yet.",total:"Total: %d m, about %d min.",walk:"Walk from %a to %b, %d m",stairs:"(includes stairs)",dark:"Dark mode",light:"Light mode"},
+nodes:{gate:"Main gate",admin:"Administration",lib:"Library",hall:"Lecture hall A",cafe:"Cafeteria",clinic:"Support office"}},
+ar:{nav_tools:"الأدوات",alt_uni:"شعار جامعة الأزهر",alt_col:"شعار الكلية",aff_uni:"جامعة الأزهر",aff_col:"كلية الحاسبات والذكاء الاصطناعي (بنات)",aff_prj:"مشروع Campus-Ease",
+try_:"جرّب الأدوات",tl_h:"أدوات تستطيع استخدامها الآن",tl_p:"تعمل داخل المتصفح. ميزات الصوت تحتاج Chrome أو Edge وميكروفونًا واتصالًا بالإنترنت.",tl_aria:"الأدوات",
+tl_t:["القراءة بصوت عالٍ","ترجمة نصية فورية","مسارات بلا سلالم","طلب خدمة"],
+rd_h:"استمع إلى أي نص",rd_p:"الصق نصًا أو افتح ملف txt ثم اضغط تشغيل.",rd_label:"النص المراد قراءته",rd_play:"تشغيل",rd_pause:"إيقاف مؤقت",rd_stop:"إيقاف",rd_page:"اقرأ هذه الصفحة",rd_speed:"السرعة",rd_file:"افتح ملف txt",
+cp_h:"ترجمة نصية فورية",cp_p:"قرّب جهازك من المتحدث، وسيظهر ما يقوله نصًا كبيرًا.",cp_lang:"لغة الكلام",cp_start:"ابدأ الترجمة النصية",cp_stop:"أوقف الترجمة النصية",cp_size:"حجم النص",cp_save:"احفظ النص",cp_clear:"مسح",
+rt_h:"ابحث عن مسار بلا سلالم",rt_p:"اختر مكانك الحالي والمكان الذي تقصده.",rt_from:"من",rt_to:"إلى",rt_sf:"مسارات بلا سلالم فقط",rt_go:"اعرض المسار",rt_listen:"استمع إلى الإرشادات",
+rt_sample:"خريطة تجريبية للحرم. سيضيف فريق المشروع المباني والمسافات الفعلية.",
+rq_h:"اطلب خدمة",rq_p:"أرسل طلبك مرة واحدة وسيظهر في القائمة أدناه.",rq_type:"نوع الطلب",rq_det:"التفاصيل",rq_date:"التاريخ المطلوب",rq_send:"أرسل الطلب",rq_list:"طلباتي",
+dict:"إملاء صوتي",a11y_voice:"المرشد الصوتي",a11y_cmd:"الأوامر الصوتية",cmd_hint:"جرّب: الخدمات، الأدوات، الوضع الليلي، اقرأ الصفحة، توقف.",a11y_font:"خط سهل القراءة",a11y_space:"تباعد إضافي",a11y_links:"تسطير الروابط",a11y_large:"أزرار كبيرة",a11y_alerts:"اهتزاز عند التنبيه",a11y_stop:"أوقف الصوت",a11y_profile:"اختر ملفًا",
+wl_h:"كيف تحب أن تستخدم الموقع؟",wl_p:"اختر واحدًا وسيضبط الموقع نفسه لك.",wl_listen:"استمع إلى هذه الرسالة",
+wl1:"١. أنا كفيف أو ضعيف البصر",wl2:"٢. أنا أصم أو ضعيف السمع",wl3:"٣. لدي إعاقة حركية",wl4:"٤. لدي احتياج آخر",wl5:"٥. تخطَّ",
+rq_types:["مترجم لغة إشارة","تيسيرات الامتحان","مواد دراسية بصيغة ميسّرة","مساعدة بين المباني","موعد إرشاد نفسي"],
+m:{nospeech:"هذا المتصفح لا يدعم ميزة الصوت هذه. جرّب Chrome أو Edge.",mic:"الميكروفون محظور. اسمح به من إعدادات المتصفح.",listening:"جارٍ الاستماع…",noroute:"لا يوجد مسار بلا سلالم بين المكانين.",same:"اختر مكانين مختلفين.",sent:"تم حفظ الطلب على هذا الجهاز.",empty:"اكتب تفاصيل طلبك أولًا.",none:"لا توجد طلبات بعد.",recv:"تم الاستلام",del:"حذف",saved:"تم حفظ التفضيلات.",noresp:"لا يوجد نص للقراءة.",total:"الإجمالي: %d م، الزمن التقريبي %d د.",walk:"امشِ من %a إلى %b، %d م",stairs:"(يشمل سلالم)",dark:"الوضع الليلي",light:"الوضع النهاري"},
+nodes:{gate:"البوابة الرئيسية",admin:"الإدارة",lib:"المكتبة",hall:"قاعة المحاضرات أ",cafe:"الكافيتريا",clinic:"مكتب الدعم"}}};
+['en','ar'].forEach(function(l){for(var k in X[l])I[l][k]=X[l][k]});
+/* Sample campus graph: [from,to,metres,stepFree] */
+var EDGES=[['gate','admin',120,1],['admin','lib',90,1],['gate','lib',70,0],['admin','hall',150,1],['lib','hall',60,0],['hall','cafe',80,1],['admin','clinic',100,1],['cafe','clinic',110,0]];
+var NODES=['gate','admin','lib','hall','cafe','clinic'];
+
+/* ---------- helpers ---------- */
+var tt;function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('show')},3500);if(P.alerts&&navigator.vibrate)navigator.vibrate([120,60,120])}
+function M(){return I[P.lang].m}
+function loc(){return P.lang==='ar'?'ar-EG':'en-US'}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function speak(text,rate){
+  if(!window.speechSynthesis){toast(M().nospeech);return}
+  speechSynthesis.cancel();
+  (String(text).match(/[^.!؟?\n۔]+[.!؟?\n۔]*/g)||[]).forEach(function(s){
+    if(!s.trim())return;var u=new SpeechSynthesisUtterance(s.trim());u.lang=loc();u.rate=rate||parseFloat($('#rdRate').value)||1;speechSynthesis.speak(u)});
+}
+function stopSpeak(){if(window.speechSynthesis)speechSynthesis.cancel()}
+function rec(onFinal,onInterim,onEnd,continuous){
+  if(!SR){toast(M().nospeech);return null}
+  var r=new SR();r.lang=loc();r.continuous=!!continuous;r.interimResults=!!onInterim;
+  r.onresult=function(e){var fin='',tmp='';for(var i=e.resultIndex;i<e.results.length;i++){(e.results[i].isFinal?fin+=e.results[i][0].transcript:tmp+=e.results[i][0].transcript)}if(fin)onFinal(fin);if(onInterim)onInterim(tmp)};
+  r.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed')toast(M().mic)};
+  r.onend=onEnd||function(){};
+  try{r.start()}catch(x){}return r;
+}
+
+/* ---------- preferences ---------- */
+function applyPrefs(){
+  [['font','font'],['spacing','spacing'],['links','links'],['large','large']].forEach(function(a){
+    P[a[0]]?root.setAttribute('data-'+a[1],'on'):root.removeAttribute('data-'+a[1])});
+  if(P.scale)root.style.setProperty('--scale',P.scale);
+}
+document.querySelectorAll('.switch[data-pref]').forEach(function(b){
+  if(b.id)return;
+  b.addEventListener('click',function(){
+    var k=b.dataset.pref;P[k]=!P[k];save();applyPrefs();syncSwitches();
+    if(k==='cmd')P.cmd?startCmd():stopCmd();
+    if(k==='voice'&&P.voice)speak(I[P.lang].a11y_voice+': '+I[P.lang].on);
+  });
+});
+$('#stopSpeak').addEventListener('click',stopSpeak);
+document.addEventListener('focusin',function(e){
+  if(!P.voice||e.target.closest('#welcome textarea'))return;
+  var t=(e.target.getAttribute('aria-label')||e.target.textContent||e.target.value||'').trim().slice(0,160);
+  if(t)speak(t,1.05);
+});
+
+/* ---------- tool tabs ---------- */
+var activeTool=0;
+function showTool(i){activeTool=i;renderToolTabs()}
+function renderToolTabs(){
+  var d=I[P.lang],box=$('#toolTabs');box.innerHTML='';
+  d.tl_t.forEach(function(name,i){
+    var b=document.createElement('button');b.type='button';b.className='tab';b.id='ttab'+i;b.textContent=name;
+    b.setAttribute('role','tab');b.setAttribute('aria-controls','tool'+i);b.setAttribute('aria-selected',i===activeTool);b.tabIndex=i===activeTool?0:-1;
+    b.addEventListener('click',function(){showTool(i);$('#ttab'+i).focus()});
+    b.addEventListener('keydown',function(e){
+      var n=d.tl_t.length,dir=root.dir==='rtl'?-1:1,j=null;
+      if(e.key==='ArrowRight')j=(i+dir+n)%n;if(e.key==='ArrowLeft')j=(i-dir+n)%n;
+      if(j!==null){e.preventDefault();showTool(j);$('#ttab'+j).focus()}});
+    box.appendChild(b);
+    $('#tool'+i).hidden=i!==activeTool;
+  });
+}
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-tool]');if(a)showTool(parseInt(a.dataset.tool,10))});
+
+/* ---------- 1. Read aloud ---------- */
+$('#rdPlay').addEventListener('click',function(){
+  if(speechSynthesis.paused){speechSynthesis.resume();return}
+  var t=$('#rdText').value.trim();if(!t){$('#rdMsg').textContent=M().noresp;return}$('#rdMsg').textContent='';speak(t)});
+$('#rdPause').addEventListener('click',function(){if(window.speechSynthesis)speechSynthesis.pause()});
+$('#rdStop').addEventListener('click',stopSpeak);
+$('#rdPage').addEventListener('click',function(){speak($('#main').innerText.slice(0,8000))});
+$('#rdFile').addEventListener('change',function(){
+  var f=this.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){$('#rdText').value=String(r.result)};r.readAsText(f);
+});
+
+/* ---------- 2. Live captions ---------- */
+var cpRec=null,cpOn=false,cpLines=[];
+function drawCaps(interim){
+  var h=cpLines.map(function(l){return '<p>'+l.replace(/</g,'&lt;')+'</p>'}).join('');
+  if(interim)h+='<p class="dim">'+interim.replace(/</g,'&lt;')+'</p>';
+  var c=$('#caps');c.innerHTML=h;c.scrollTop=c.scrollHeight;
+}
+function setCp(on){
+  cpOn=on;$('#cpToggle').textContent=I[P.lang][on?'cp_stop':'cp_start'];
+  $('#cpMsg').textContent=on?M().listening:'';
+  if(on){
+    cpRec=rec(function(t){cpLines.push(t.trim());drawCaps('')},drawCaps,function(){if(cpOn)setTimeout(function(){if(cpOn){cpRec.lang=$('#cpLang').value;try{cpRec.start()}catch(x){}}},250)},true);
+    if(cpRec)cpRec.lang=$('#cpLang').value;else cpOn=false;
+  }else if(cpRec){cpRec.stop()}
+}
+$('#cpToggle').addEventListener('click',function(){setCp(!cpOn)});
+$('#cpSize').addEventListener('input',function(){root.style.setProperty('--cap',this.value+'rem')});
+$('#cpClear').addEventListener('click',function(){cpLines=[];drawCaps('')});
+$('#cpSave').addEventListener('click',function(){
+  if(!cpLines.length)return toast(M().noresp);
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cpLines.join('\n')],{type:'text/plain;charset=utf-8'}));
+  a.download='transcript.txt';document.body.appendChild(a);a.click();a.remove();
+});
+
+/* ---------- 3. Step-free routes (Dijkstra) ---------- */
+var lastRoute=[];
+function fillPlaces(){
+  ['#rtFrom','#rtTo'].forEach(function(id,k){
+    var s=$(id),v=s.value||(k?'hall':'gate');s.innerHTML='';
+    NODES.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=I[P.lang].nodes[n];s.appendChild(o)});s.value=v});
+}
+function findRoute(a,b,sf){
+  var dist={},prev={},todo=NODES.slice();NODES.forEach(function(n){dist[n]=Infinity});dist[a]=0;
+  while(todo.length){
+    todo.sort(function(x,y){return dist[x]-dist[y]});var u=todo.shift();if(dist[u]===Infinity||u===b)break;
+    EDGES.forEach(function(e){
+      if(sf&&!e[3])return;var v=e[0]===u?e[1]:e[1]===u?e[0]:null;if(!v)return;
+      if(dist[u]+e[2]<dist[v]){dist[v]=dist[u]+e[2];prev[v]=[u,e]}});
+  }
+  if(dist[b]===Infinity)return null;
+  var path=[],c=b;while(c!==a){path.unshift([prev[c][0],c,prev[c][1]]);c=prev[c][0]}
+  return {path:path,m:dist[b]};
+}
+$('#rtGo').addEventListener('click',function(){
+  var a=$('#rtFrom').value,b=$('#rtTo').value,out=$('#rtOut'),tot=$('#rtTot'),m=M();out.innerHTML='';lastRoute=[];
+  if(a===b){tot.textContent=m.same;return}
+  var r=findRoute(a,b,$('#rtSf').checked);
+  if(!r){tot.textContent=m.noroute;return}
+  r.path.forEach(function(s){
+    var n=I[P.lang].nodes,t=m.walk.replace('%a',n[s[0]]).replace('%b',n[s[1]]).replace('%d',s[2][2])+(s[2][3]?'':' '+m.stairs);
+    lastRoute.push(t);var li=document.createElement('li');li.textContent=t;out.appendChild(li)});
+  tot.textContent=m.total.replace('%d',r.m).replace('%d',Math.max(1,Math.round(r.m/80)));
+});
+$('#rtListen').addEventListener('click',function(){
+  if(!lastRoute.length)$('#rtGo').click();
+  if(lastRoute.length)speak(lastRoute.join('. ')+'. '+$('#rtTot').textContent)});
+
+/* ---------- 4. Service requests (saved in this browser) ---------- */
+function getReqs(){try{return JSON.parse(localStorage.getItem('ce-reqs')||'[]')}catch(e){return[]}}
+function setReqs(a){try{localStorage.setItem('ce-reqs',JSON.stringify(a))}catch(e){}}
+function renderReqs(){
+  var m=M(),list=getReqs(),ul=$('#rqList');ul.innerHTML='';
+  if(!list.length){ul.innerHTML='<li>'+m.none+'</li>';return}
+  list.forEach(function(r,i){
+    var li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small'),x=document.createElement('button');
+    b.textContent=I[P.lang].rq_types[r.t]||'';s.textContent=m.recv+' · '+r.d+(r.n?' · '+r.n:'');
+    var p=document.createElement('span');p.textContent=r.x;p.style.display='block';
+    d.appendChild(b);d.appendChild(p);d.appendChild(s);
+    x.type='button';x.className='mini';x.textContent=m.del;
+    x.addEventListener('click',function(){var a=getReqs();a.splice(i,1);setReqs(a);renderReqs()});
+    li.appendChild(d);li.appendChild(x);ul.appendChild(li)});
+}
+function fillTypes(){
+  var s=$('#rqType'),v=s.value||0;s.innerHTML='';
+  I[P.lang].rq_types.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent=t;s.appendChild(o)});s.value=v;
+}
+$('#rq').addEventListener('submit',function(e){
+  e.preventDefault();var x=$('#rqDet').value.trim();
+  if(!x){$('#rqMsg').textContent=M().empty;return}
+  var a=getReqs();a.unshift({t:+$('#rqType').value,x:x,n:$('#rqDate').value,d:new Date().toLocaleDateString(loc())});
+  setReqs(a);$('#rqDet').value='';$('#rqMsg').textContent=M().sent;toast(M().sent);renderReqs();
+});
+
+/* ---------- Dictation into text fields ---------- */
+var dRec=null,dBtn=null;
+document.querySelectorAll('.dict').forEach(function(b){
+  b.addEventListener('click',function(){
+    if(dRec){dRec.stop();dRec=null;dBtn.setAttribute('aria-pressed','false');var same=dBtn===b;dBtn=null;if(same)return}
+    var t=$(b.dataset.target);dBtn=b;
+    dRec=rec(function(txt){t.value=(t.value+' '+txt).trim()},null,function(){b.setAttribute('aria-pressed','false');dRec=null;dBtn=null},true);
+    if(dRec)b.setAttribute('aria-pressed','true');else dBtn=null;
+  });
+});
+
+/* ---------- Voice commands ---------- */
+var cmdRec=null;
+function go(id){var e=$(id);if(e)e.scrollIntoView({behavior:P.motion?'auto':'smooth'})}
+function setTheme(t){P.theme=t;root.setAttribute('data-theme',t);save();toast(M()[t])}
+function onCmd(t){
+  t=t.toLowerCase();
+  var R=[[/services|الخدمات/,function(){go('#services')}],[/tools|الأدوات|الادوات/,function(){go('#tools')}],[/support|الدعم/,function(){go('#support')}],
+   [/contact|تواصل/,function(){go('#contact')}],[/dark|ليلي|داكن/,function(){setTheme('dark')}],[/light|نهاري|فاتح/,function(){setTheme('light')}],
+   [/read|اقرأ|اقرا/,function(){speak($('#main').innerText.slice(0,8000))}],[/stop|توقف|اسكت/,stopSpeak],
+   [/bigger|larger|أكبر|اكبر|كبّر|كبر/,function(){setScale(P.scale+.1)}],[/smaller|أصغر|اصغر|صغّر|صغر/,function(){setScale(P.scale-.1)}]];
+  for(var i=0;i<R.length;i++)if(R[i][0].test(t)){R[i][1]();break}
+}
+function startCmd(){stopCmd();cmdRec=rec(onCmd,null,function(){if(P.cmd&&cmdRec)setTimeout(function(){try{cmdRec.lang=loc();cmdRec.start()}catch(x){}},300)},true);if(!cmdRec){P.cmd=false;save();syncSwitches()}}
+function stopCmd(){var r=cmdRec;cmdRec=null;if(r)r.stop()}
+
+/* ---------- Welcome dialog and profiles ---------- */
+function openWelcome(){var w=$('#welcome');w.hidden=false;$('#wlH').focus()}
+function closeWelcome(){$('#welcome').hidden=true;try{localStorage.setItem('ce-welcomed','1')}catch(e){}}
+function profile(n){
+  if(n===1){P.voice=P.contrast=P.font=P.links=true;P.scale=1.25;P.contrast?root.setAttribute('data-contrast','high'):0;setTimeout(function(){speak(I[P.lang].a11y_voice+': '+I[P.lang].on)},300)}
+  if(n===2){P.alerts=true;P.large=false;showTool(1)}
+  if(n===3){P.large=true;showTool(2)}
+  if(n===4){P.spacing=P.font=true;activeTab=3;renderTabs()}
+  save();applyPrefs();syncSwitches();closeWelcome();
+  if(n===2||n===3)go('#tools');if(n===4)go('#support');
+}
+document.querySelectorAll('#welcome [data-pf]').forEach(function(b){b.addEventListener('click',function(){stopSpeak();profile(+b.dataset.pf)})});
+$('#wlListen').addEventListener('click',function(){
+  speak($('#wlH').textContent+'. '+$('#welcome .box>p').textContent+' '+[].map.call(document.querySelectorAll('#welcome .choices button'),function(b){return b.textContent}).join('. '))});
+$('#openProfile').addEventListener('click',function(){$('#a11yPop').classList.remove('open');openWelcome()});
+$('#welcome').addEventListener('keydown',function(e){if(e.key==='Escape'){stopSpeak();closeWelcome()}});
+
+/* ---------- Images: fall back gracefully when a file is missing ---------- */
+function fixImg(img){
+  var bad=function(){
+    if(img.closest('.logo-box'))img.outerHTML='<div style="display:grid;place-items:center;padding:2rem;color:var(--brand)" role="img" aria-label="Campus-Ease">'+star.replace('<svg','<svg style="width:9rem;height:9rem"')+'</div>';
+    else{var li=img.closest('li,.brand');img.remove()}
+  };
+  img.addEventListener('error',bad);if(img.complete&&!img.naturalWidth)bad();
+}
+document.querySelectorAll('img').forEach(fixImg);
+
+/* ---------- Hook into the language switch + first run ---------- */
+var _al=applyLang;
+applyLang=function(){_al();renderToolTabs();fillPlaces();fillTypes();renderReqs();$('#cpToggle').textContent=I[P.lang][cpOn?'cp_stop':'cp_start'];
+  if(!$('#rqDate').value){var n=new Date();$('#rqDate').value=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}};
+['voice','cmd','font','spacing','links','large','alerts'].forEach(function(k){try{var s=JSON.parse(localStorage.getItem('ce-prefs')||'{}');if(s[k])P[k]=true}catch(e){}});
+applyPrefs();
+try{if(!localStorage.getItem('ce-welcomed'))setTimeout(openWelcome,400)}catch(e){}
+
+applyLang();
+})();
+</script>
+</body>
+</html>
